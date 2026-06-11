@@ -11,16 +11,20 @@ function App() {
 
     setOutputHtml(cleanedHtml);
 
-    await copyToClipboard(cleanedHtml);
+    const copied = await copyToClipboard(cleanedHtml);
 
-    alert('Cleaned HTML copied to clipboard!');
+    if (copied) {
+      alert('Cleaned HTML copied to clipboard!');
+    } else {
+      alert('Cleaned HTML created, but copy failed. You can copy it manually.');
+    }
   };
 
   return (
     <main className="container">
       <h1>Word HTML Cleaner</h1>
 
-      <p>Paste your Word HTML below, then click Clean HTML.</p>
+      <p>Clean Microsoft Word HTML and copy the result in one click.</p>
 
       <label htmlFor="inputHtml">Original Word HTML</label>
       <textarea
